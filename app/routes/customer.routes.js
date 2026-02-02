@@ -1,0 +1,14 @@
+const router = require("express").Router();
+const { createCustomer, getCustomers, getCustomerById, updateCustomer, deleteCustomer } = require("../controllers/customerController");
+const authMiddleware = require("../middleware/authMiddleware");
+
+// Apply auth middleware to all routes
+router.use(authMiddleware);
+
+router.post("/", createCustomer);
+router.get("/", getCustomers);
+router.get("/:id", getCustomerById);
+router.put("/:id", updateCustomer);
+router.delete("/:id", deleteCustomer);
+
+module.exports = router;
